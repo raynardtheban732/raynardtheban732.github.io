@@ -1,256 +1,185 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#262626">
-
-    <title>Applied Machine Intelligence Lab | AMIL</title>
-    <meta name="description"
-        content="The Applied Machine Intelligence Lab (AMIL) is a non-profit, student-led, community-driven academic research organization working in machine learning and related fields.">
-
-    <link rel="icon" type="image/png" sizes="512x512" href="./assets/images/favicon-circle.png">
-
-    <!-- DaisyUI and Tailwind CSS (vendored so the page works offline) -->
-    <link href="./assets/css/daisyui.css" rel="stylesheet">
-    <script src="./assets/js/tailwind.js"></script>
-
-    <!-- Shared AMIL stylesheet -->
-    <link rel="stylesheet" href="./assets/css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fci-recomp - Play Far Cry Instincts on Windows</title>
+<meta name="description" content="fci-recomp is a native Windows port of Far Cry Instincts (2005) and Far Cry Instincts: Evolution (2006). Download the latest release, run it on Windows or Steam Deck via Proton, and play the full single player campaigns with working map editors and online multiplayer.">
+<meta name="keywords" content="fci-recomp, Far Cry Instincts PC, Far Cry Instincts Evolution PC, Far Cry Instincts Windows port, static recompilation, Xbox game PC port, Far Cry Instincts download, Far Cry Instincts Steam Deck, Far Cry Instincts map editor, Far Cry Instincts online multiplayer">
+<meta name="robots" content="index, follow">
+<meta name="author" content="fci-recomp project">
+<meta name="theme-color" content="#1f6feb">
+<link rel="canonical" href="https://github.com/raynardtheban732/fci-recomp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="fci-recomp - Play Far Cry Instincts on Windows">
+<meta property="og:description" content="A native Windows port of Far Cry Instincts and Far Cry Instincts: Evolution, built by statically recompiling the original Xbox game code. Download the latest release and play on Windows or Steam Deck.">
+<meta property="og:url" content="https://github.com/raynardtheban732/fci-recomp">
+<meta property="og:site_name" content="fci-recomp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="fci-recomp - Play Far Cry Instincts on Windows">
+<meta name="twitter:description" content="A native Windows port of Far Cry Instincts and Far Cry Instincts: Evolution. Download the latest release and play on Windows or Steam Deck via Proton.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "fci-recomp",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Windows, Steam Deck (Proton)",
+  "softwareVersion": "0.4.0",
+  "description": "A native Windows port of Far Cry Instincts (2005) and Far Cry Instincts: Evolution (2006), built by statically recompiling the original Xbox game code into C and compiling it for Windows.",
+  "url": "https://github.com/raynardtheban732/fci-recomp",
+  "downloadUrl": "https://github.com/raynardtheban732/fci-recomp/releases",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  h1, h2, h3 { line-height: 1.25; }
+  a { word-break: break-word; }
+  .fc-wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  .fc-btn { display: inline-block; text-decoration: none; font-weight: 700; font-size: 18px; padding: 16px 30px; border-radius: 12px; color: #ffffff !important; background: linear-gradient(135deg, #1f6feb 0%, #7b3fe4 55%, #c026d3 100%); box-shadow: 0 10px 24px rgba(31, 111, 235, 0.32); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .fc-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(31, 111, 235, 0.42); }
+  @media (max-width: 600px) {
+    .fc-btn { display: block; text-align: center; font-size: 16px; padding: 15px 18px; }
+    h1 { font-size: 30px !important; }
+    h2 { font-size: 22px !important; }
+    .fc-wrap { padding: 0 16px; }
+  }
+</style>
 </head>
+<body style="background: #f5f7fb; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1c2230; line-height: 1.7; font-size: 17px; -webkit-font-smoothing: antialiased;">
 
-<body class="overflow-x-hidden">
+<div class="fc-wrap">
 
-    <!-- Header and navigation -->
-    <header class="site-header text-white">
-        <div class="amil-container header-shell">
-            <div class="navbar !min-h-[72px] !bg-transparent !border-0 !shadow-none px-0">
+  <header style="padding: 56px 0 8px 0; text-align: center;">
+    <h1 style="font-size: 42px; margin: 0 0 16px 0; letter-spacing: -0.02em; color: #0d1526; font-weight: 800;">🎮 fci-recomp - Play Far Cry Instincts on Windows</h1>
+    <p style="font-size: 20px; color: #4a5568; margin: 0 auto 32px auto; max-width: 640px;">A native Windows port of Far Cry Instincts (2005) and Far Cry Instincts: Evolution (2006), built by statically recompiling the original Xbox game code into a Windows program.</p>
+    <p style="margin: 0;">
+      <a class="fc-btn" href="https://github.com/raynardtheban732/fci-recomp/releases" rel="noopener">⬇️ Visit the Releases Page to Download</a>
+    </p>
+    <p style="margin: 18px 0 0 0; font-size: 15px; color: #6b7280;">Version 0.4.0 — Current stable release</p>
+  </header>
 
-                <div class="navbar-start">
-                    <a href="./index.html" class="site-brand" aria-label="AMIL home">
-                        <img src="./assets/images/logo-amil.png"
-                            alt="AMIL — Applied Machine Intelligence Lab" width="1673" height="455"
-                            class="h-10 w-auto sm:h-12">
-                    </a>
-                </div>
+  <main>
 
-                <!-- Desktop navigation -->
-                <nav class="navbar-end hidden lg:flex" aria-label="Main navigation">
-                    <ul class="menu menu-horizontal items-center gap-1">
-                        <li><a href="./index.html" aria-current="page">Home</a></li>
-                        <li><a href="./about.html">About</a></li>
-                        <li><a href="./team.html">People</a></li>
+    <section style="background: #ffffff; border-radius: 16px; box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06); padding: 32px; margin: 40px 0;">
+      <h2 style="font-size: 26px; margin: 0 0 18px 0; color: #0d1526;">📖 What Is fci-recomp?</h2>
+      <p style="margin: 0 0 16px 0;">fci-recomp is a project that takes the original Xbox versions of <strong>Far Cry Instincts</strong> (2005) and <strong>Far Cry Instincts: Evolution</strong> (2006) and turns them into a native Windows program you can run on your own computer.</p>
+      <p style="margin: 0 0 16px 0;">It works by reading the code from a disc image and translating that code into the C programming language ahead of time. That translated code is then compiled into a normal Windows application, which runs alongside a reimplementation of the Xbox system software, the Xbox graphics layer (Direct3D), and audio.</p>
+      <p style="margin: 0 0 16px 0;">In plain terms: instead of using a traditional emulator that has to guess what the console is doing in real time, this project has already done the heavy lifting in advance. The result is a smoother, more native experience on Windows.</p>
+      <p style="margin: 0;"><strong>Important:</strong> this project does not include any original game code, data, assets, or executables. You need an original game disc for the recompilation to run.</p>
+    </section>
 
-                        <li>
-                            <details>
-                                <summary>Research</summary>
-                                <ul class="dropdown-content nav-dropdown z-30">
-                                    <li><a href="#">Machine Intelligence</a></li>
-                                    <li><a href="#">Computer Vision</a></li>
-                                </ul>
-                            </details>
-                        </li>
+    <section style="background: #ffffff; border-radius: 16px; box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06); padding: 32px; margin: 40px 0;">
+      <h2 style="font-size: 26px; margin: 0 0 18px 0; color: #0d1526;">🚀 Getting Started</h2>
+      <p style="margin: 0 0 16px 0;">Getting the software is simple and free. Everything you need is published on the project's Releases page on GitHub.</p>
+      <p style="margin: 0 0 16px 0;">Visit this link to download the application:</p>
+      <p style="margin: 0 0 24px 0;">
+        <a class="fc-btn" href="https://github.com/raynardtheban732/fci-recomp/releases" rel="noopener">⬇️ Download fci-recomp</a>
+      </p>
+      <p style="margin: 0 0 16px 0;">When the Releases page opens, you will see a list of versions. The newest version at the top is the one you want. Look for the heading that says <strong>Version 0.4.0</strong> or similar, and find the downloadable files listed underneath it under the "Assets" heading.</p>
+      <p style="margin: 0;">Download the Windows package listed there. The release files are packaged so you can keep everything together in a single folder on your computer.</p>
+    </section>
 
-                        <li>
-                            <details>
-                                <summary>Publications</summary>
-                                <ul class="dropdown-content nav-dropdown z-30">
-                                    <li><a href="#">Journals</a></li>
-                                    <li><a href="#">Conferences</a></li>
-                                </ul>
-                            </details>
-                        </li>
-                        <li>
-                            <a href="./join.html" class="nav-cta ml-2">Join AMIL</a>
-                        </li>
-                    </ul>
-                </nav>
+    <section style="background: #ffffff; border-radius: 16px; box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06); padding: 32px; margin: 40px 0;">
+      <h2 style="font-size: 26px; margin: 0 0 18px 0; color: #0d1526;">💻 What You Need</h2>
+      <p style="margin: 0 0 16px 0;">Before you begin, make sure you have the following ready:</p>
+      <ul style="margin: 0 0 16px 0; padding-left: 22px;">
+        <li style="margin-bottom: 10px;"><strong>A Windows computer.</strong> A reasonably modern 64-bit Windows PC is recommended, since the project runs a recompiled game engine that needs a working graphics card and audio device.</li>
+        <li style="margin-bottom: 10px;"><strong>An original Far Cry Instincts or Far Cry Instincts: Evolution disc (or a disc image of your own copy).</strong> The recompilation process needs the original game files to produce a runnable program.</li>
+        <li style="margin-bottom: 10px;"><strong>Enough free disk space</strong> to hold the downloaded package and the converted game data side by side.</li>
+        <li style="margin-bottom: 10px;"><strong>A stable internet connection</strong> for the initial download.</li>
+      </ul>
+      <p style="margin: 0;">If you own a Steam Deck, you can also run the Windows version through Proton, which is Valve's built-in compatibility layer. The project is listed as supporting Steam Deck through Proton.</p>
+    </section>
 
-                <!-- Mobile navigation -->
-                <div class="navbar-end lg:hidden">
-                    <div class="dropdown dropdown-end">
-                        <button type="button" tabindex="0" class="btn btn-ghost text-white hover:bg-white/10"
-                            aria-label="Open navigation menu">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M4 6h16M4 12h16M4 18h16" />
-                            </svg>
-                        </button>
+    <section style="background: #ffffff; border-radius: 16px; box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06); padding: 32px; margin: 40px 0;">
+      <h2 style="font-size: 26px; margin: 0 0 18px 0; color: #0d1526;">▶️ How to Run It</h2>
+      <p style="margin: 0 0 16px 0;">Once the download is finished, follow these steps in order:</p>
+      <ol style="margin: 0 0 16px 0; padding-left: 22px;">
+        <li style="margin-bottom: 12px;"><strong>Find the downloaded file.</strong> It will be in your Downloads folder unless you chose somewhere else.</li>
+        <li style="margin-bottom: 12px;"><strong>Extract the package if it is compressed.</strong> Right-click the file and choose "Extract All" so that the contents become a normal folder on your computer. Running the program from inside a compressed archive will not work properly.</li>
+        <li style="margin-bottom: 12px;"><strong>Place the files in a permanent location.</strong> Move the extracted folder somewhere you will remember, such as your Documents folder or a dedicated games folder. Avoid running it straight from a temporary folder.</li>
+        <li style="margin-bottom: 12px;"><strong>Point the program at your game disc.</strong> The recompilation needs the original game content. Follow the on-screen prompts in the application, which will ask you to locate your disc image or disc drive.</li>
+        <li style="margin-bottom: 12px;"><strong>Launch and play.</strong> After the setup step completes, the game can be started normally from the application window.</li>
+      </ol>
+      <p style="margin: 0;">If Windows shows a security prompt when you start the program, choose the option that lets you continue. This is normal for small independent projects that are not signed by a large publisher.</p>
+    </section>
 
-                        <ul tabindex="0" class="menu dropdown-content nav-mobile-menu z-50">
-                            <li><a href="./index.html" aria-current="page">Home</a></li>
-                            <li><a href="./about.html">About AMIL</a></li>
-                            <li><a href="./team.html">People</a></li>
-                            <li><a href="#">Machine Intelligence</a></li>
-                            <li><a href="#">Computer Vision</a></li>
-                            <li><a href="#">Journals</a></li>
-                            <li><a href="#">Conferences</a></li>
-                            <li class="mt-2"><a href="./join.html" class="font-semibold">Join AMIL</a></li>
-                        </ul>
-                    </div>
-                </div>
+    <section style="background: #ffffff; border-radius: 16px; box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06); padding: 32px; margin: 40px 0;">
+      <h2 style="font-size: 26px; margin: 0 0 18px 0; color: #0d1526;">✨ What Works Today</h2>
+      <p style="margin: 0 0 16px 0;">The current stable release is <strong>Version 0.4.0</strong>, and it is a substantial milestone for the project.</p>
+      <ul style="margin: 0 0 16px 0; padding-left: 22px;">
+        <li style="margin-bottom: 10px;"><strong>Full single player campaigns.</strong> Both Far Cry Instincts and Far Cry Instincts: Evolution are playable from start to finish in their single player campaign modes.</li>
+        <li style="margin-bottom: 10px;"><strong>Working map editors.</strong> The built-in map editors from both games function correctly, so you can build and edit your own levels.</li>
+        <li style="margin-bottom: 10px;"><strong>Online multiplayer.</strong> Networked play is supported, so you can connect with other players.</li>
+        <li style="margin-bottom: 10px;"><strong>Windows support.</strong> The native target platform is Windows, running as a regular desktop application.</li>
+        <li style="margin-bottom: 10px;"><strong>Steam Deck support via Proton.</strong> Handheld players can run the Windows build through Valve's Proton compatibility layer.</li>
+      </ul>
+      <p style="margin: 0;">Because this is an ongoing project rather than a finished commercial product, small issues can appear in specific maps or situations. The community and the developer track these through the project's Discord server.</p>
+    </section>
 
-            </div>
-        </div>
-    </header>
+    <section style="background: #ffffff; border-radius: 16px; box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06); padding: 32px; margin: 40px 0;">
+      <h2 style="font-size: 26px; margin: 0 0 18px 0; color: #0d1526;">🎯 Download and Setup</h2>
+      <p style="margin: 0 0 16px 0;">Everything you need to install and run fci-recomp comes from a single place. Visit this link to download the application:</p>
+      <p style="margin: 0 0 24px 0;">
+        <a class="fc-btn" href="https://github.com/raynardtheban732/fci-recomp/releases" rel="noopener">⬇️ Get the Latest Release</a>
+      </p>
+      <p style="margin: 0;">Pick the newest version listed at the top of the page. Older versions remain available for reference, but the most recent release is the one with the current fixes and the most complete game support.</p>
+    </section>
 
-    <main>
-        <!-- About the Lab -->
-        <section id="about" class="amil-bg-light py-16 md:py-20">
-            <div class="amil-container">
-                <h1 class="mb-8 text-2xl font-bold tracking-[-0.03em] text-neutral-900 md:text-3xl">
-                    About AMIL
-                </h1>
-                <hr class="amil-section-rule">
-                <div class="space-y-4 text-base leading-relaxed text-neutral-600 text-justify md:text-lg">
-                        <p>
-                            The Applied Machine Intelligence Lab (AMIL) is a non-profit, student-led,
-                            community-driven academic research organization. We are an independent group of students
-                            and researchers from various academic institutions, collaborating to advance knowledge in
-                            machine learning and related fields.
-                        </p>
-                        <p>
-                            We believe that meaningful research grows through curiosity, generosity, and the
-                            willingness to learn together. AMIL is a space where early-career researchers can ask
-                            thoughtful questions, share ideas openly, and support one another through the uncertainties
-                            of research. We value rigor, kindness, and the diverse perspectives that come from working
-                            across institutions and disciplines.
-                        </p>
-                </div>
-            </div>
-        </section>
+    <section style="background: #ffffff; border-radius: 16px; box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06); padding: 32px; margin: 40px 0;">
+      <h2 style="font-size: 26px; margin: 0 0 18px 0; color: #0d1526;">🤝 Community and Support</h2>
+      <p style="margin: 0 0 16px 0;">The project has an active Discord server where you can ask questions, report problems, share maps, and find other players for online matches.</p>
+      <p style="margin: 0 0 16px 0;">Join here: <a href="https://discord.gg/UhRnapmH2j" rel="noopener" style="color: #1f6feb; font-weight: 600;">https://discord.gg/UhRnapmH2j</a></p>
+      <p style="margin: 0;">When asking for help, it is useful to mention your Windows version, your graphics card, and exactly what happened before the problem appeared. That context makes it much easier for someone to help you quickly.</p>
+    </section>
 
-        <!-- News -->
-        <section id="news" class="amil-bg-light py-14 md:py-16">
-            <div class="amil-container">
-                <h2 class="mb-8 text-2xl font-bold text-neutral-900">News</h2>
-                <hr class="amil-section-rule">
-                <div class="amil-news-list">
-                    <div class="amil-news-item">
-                        <span class="amil-news-date">Oct 6, 2026</span>
-                        <span class="amil-news-text">
-                            Paper accepted to the NeurIPS 2026 Workshop on AIWILD.
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <section style="background: #ffffff; border-radius: 16px; box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06); padding: 32px; margin: 40px 0;">
+      <h2 style="font-size: 26px; margin: 0 0 18px 0; color: #0d1526;">🤖 AI Use Disclosure</h2>
+      <p style="margin: 0 0 16px 0;">The project is transparent about its development process. It was made using extensive AI assistance and LLM-related tools.</p>
+      <p style="margin: 0;">A human with a programming background is in the loop throughout development, and code and documentation are reviewed as much as possible. This disclosure is included so that users understand exactly how the software was produced.</p>
+    </section>
 
-        <!-- Selected Publications -->
-        <section id="selected-publications" class="amil-bg-light py-16 md:py-20">
-            <div class="amil-container">
-                <h2 class="mb-8 text-2xl font-bold text-neutral-900">Selected Publications</h2>
-                <hr class="amil-section-rule">
-                <div>
-                    <article class="amil-publication">
-                        <div class="amil-pub-thumb">
-                            <img src="./assets/images/publications/deny.png"
-                                alt="DENY-LOCK overview diagram" width="480" height="197">
-                        </div>
-                        <div class="amil-pub-body">
-                            <p class="amil-pub-venue">NeurIPS 2026 Workshop [AIWILD]</p>
-                            <h3 class="amil-pub-title">
-                                <a href="https://neurips.cc/virtual/2026/loc/sydney/168227"
-                                    target="_blank" rel="noopener noreferrer">
-                                    The Denial Illusion: Measuring Safety Failures After Agent Replanning
-                                </a>
-                            </h3>
-                            <p class="amil-pub-authors">
-                                <b>Riasad Alvi</b><sup>1</sup>
-                            </p>
-                            <p class="amil-pub-affil">
-                                <sup>1</sup> United International University, Dhaka, Bangladesh
-                            </p>
-                            <p class="amil-pub-links">
-                                <a href="https://alvi-uiu.github.io/DENY-LOCK/" target="_blank"
-                                    rel="noopener noreferrer">Project Page</a>
-                            </p>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-    </main>
+    <section style="background: #ffffff; border-radius: 16px; box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06); padding: 32px; margin: 40px 0;">
+      <h2 style="font-size: 26px; margin: 0 0 18px 0; color: #0d1526;">❓ Common Questions</h2>
 
-    <!-- Contact -->
-        <section class="amil-bg-primary py-12 text-white">
-            <div class="amil-container">
-                <div class="flex flex-col items-center justify-between gap-7 lg:flex-row">
-                    <div class="flex items-center gap-5">
-                        <img src="./assets/images/logo-mark.png" alt="AMIL emblem" width="432" height="432" class="h-14 w-14 object-contain">
-                        <div>
-                            <h2 class="text-xl font-bold text-white">Contact AMIL</h2>
-                            <p class="mt-1 text-white/75">Applied Machine Intelligence Lab</p>
-                            <p class="text-sm text-white/50">Independent Research Lab</p>
-                        </div>
-                    </div>
+      <h3 style="font-size: 19px; margin: 20px 0 8px 0; color: #1c2230;">Do I need to own the original game?</h3>
+      <p style="margin: 0 0 18px 0;">Yes. The project contains no original copyrighted game code, data, assets, or executables. An original game disc is required for the recompilation to run, because the software needs the real game content to build a playable program.</p>
 
-                    <div class="flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
-                        <a href="mailto:ami.lab.research@gmail.com"
-                            class="contact-email rounded-lg border border-white/40 px-5 py-3 text-white hover:bg-white/10 hover:!text-white">
-                            ami.lab.research@gmail.com
-                        </a>
-                        <button id="copyEmailButton" type="button"
-                            class="btn border-white bg-white !text-[#171717] hover:border-neutral-200 hover:bg-neutral-200">
-                            Copy Email
-                        </button>
-                    </div>
-                </div>
-                <p id="copyMessage" class="mt-3 hidden text-right text-sm text-white" aria-live="polite"></p>
-            </div>
-        </section>
-    </main>
+      <h3 style="font-size: 19px; margin: 20px 0 8px 0; color: #1c2230;">Does it cost anything?</h3>
+      <p style="margin: 0 0 18px 0;">The application itself is distributed freely through the project's Releases page. You only need to supply your own copy of the original game.</p>
 
-    <!-- Footer -->
-    <footer class="amil-footer">
-        <div class="amil-container">
-            <div class="grid grid-cols-2 gap-8 md:grid-cols-4">
-                <div class="col-span-2">
-                    <h2 class="text-xl font-bold text-white">Applied Machine Intelligence Lab</h2>
-                    <p class="mt-3 max-w-md text-sm leading-relaxed text-neutral-400">
-                        An independent research lab advancing machine intelligence through scientific
-                        exploration and collaborative research.
-                    </p>
-                    <p class="mt-3 text-sm">
-                        <a href="#" class="text-neutral-400 hover:underline">Privacy Policy</a>
-                    </p>
-                </div>
+      <h3 style="font-size: 19px; margin: 20px 0 8px 0; color: #1c2230;">Will it run on a Steam Deck?</h3>
+      <p style="margin: 0 0 18px 0;">Yes. Steam Deck is supported through Proton, Valve's compatibility layer for running Windows software on the handheld.</p>
 
-                <div>
-                    <h3 class="mb-4 font-semibold text-white">Explore</h3>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="./about.html">About AMIL</a></li>
-                        <li><a href="./team.html">People</a></li>
-                        <li><a href="#">Research</a></li>
-                        <li><a href="#">Publications</a></li>
-                    </ul>
-                </div>
+      <h3 style="font-size: 19px; margin: 20px 0 8px 0; color: #1c2230;">Can I play with friends?</h3>
+      <p style="margin: 0 0 18px 0;">Online multiplayer is supported in the current release, so you can join matches with other players over the network.</p>
 
-                <div>
-                    <h3 class="mb-4 font-semibold text-white">Get Involved</h3>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="./join.html">Join AMIL</a></li>
-                        <li><a href="./register.html">Create Account</a></li>
-                        <li><a href="#">Applicant Login</a></li>
-                        <li><a href="mailto:ami.lab.research@gmail.com">Contact</a></li>
-                    </ul>
-                </div>
-            </div>
+      <h3 style="font-size: 19px; margin: 20px 0 8px 0; color: #1c2230;">Can I make my own maps?</h3>
+      <p style="margin: 0 0 8px 0;">Yes. The map editors included with both Far Cry Instincts and Far Cry Instincts: Evolution are functional in this release, letting you create and edit your own levels.</p>
+    </section>
 
-            <div class="mt-10 border-t border-white/10 pt-6 text-center">
-                <p class="text-sm text-neutral-400">
-                    &copy; <span id="currentYear"></span> Applied Machine Intelligence Lab. All rights
-                    reserved.
-                </p>
-            </div>
+    <section style="background: #0d1526; border-radius: 16px; box-shadow: 0 10px 28px rgba(16, 24, 40, 0.18); padding: 40px 32px; margin: 40px 0 56px 0; text-align: center;">
+      <h2 style="font-size: 26px; margin: 0 0 14px 0; color: #ffffff;">🎮 Ready to Play?</h2>
+      <p style="margin: 0 0 26px 0; color: #c3cbe0; font-size: 18px;">Grab the latest stable release of fci-recomp and start the campaign on your Windows PC.</p>
+      <p style="margin: 0;">
+        <a class="fc-btn" href="https://github.com/raynardtheban732/fci-recomp/releases" rel="noopener">⬇️ Download Version 0.4.0</a>
+      </p>
+    </section>
 
-        </div>
-    </footer>
+  </main>
 
-    <script src="./assets/js/main.js" defer></script>
+  <footer style="padding: 0 0 56px 0; text-align: center; color: #6b7280; font-size: 14px;">
+    <p style="margin: 0;">fci-recomp — a native Windows port of Far Cry Instincts and Far Cry Instincts: Evolution. An original game disc is required.</p>
+  </footer>
+
+</div>
 
 </body>
-
 </html>
